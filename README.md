@@ -12,7 +12,7 @@
 Repository: <https://github.com/jiyoon99/kernel-proc-lab>  
 Release: <https://github.com/jiyoon99/kernel-proc-lab/releases/tag/v0.8.0>
 
-## What I Built
+## What I Built / 구현 내용
 
 이 프로젝트는 단순한 "hello kernel module"이 아니라, 커널 모듈을 실제 도구처럼 다룰 수 있게 만든 end-to-end lab입니다.
 
@@ -26,21 +26,21 @@ Release: <https://github.com/jiyoon99/kernel-proc-lab/releases/tag/v0.8.0>
 | Packaging | DKMS install flow, Debian package, udev rule, boot service, collector service, logrotate |
 | Verification | host tests, ABI layout tests, ShellCheck, runtime smoke, stress, release checks |
 
-## Screenshots
+## Screenshots / 화면 예시
 
-### labtop TUI
+### labtop TUI / 터미널 대시보드
 
 `labtop`은 모듈이 꺼져 있으면 필요한 바이너리를 빌드하고, 모듈 로드와 `/dev/kernel_proc_lab` 복구를 처리한 뒤 TUI를 실행합니다. systemd collector를 사용할 수 없으면 로컬 collector를 `logs/events.jsonl`로 자동 시작합니다.
 
 ![Actual labtop terminal capture](docs/assets/labtop-actual.svg)
 
-### Architecture
+### Architecture / 아키텍처
 
 사용자 공간 도구는 `/proc`, `/dev`, ioctl, sysfs/debugfs, tracepoint를 통해 커널 모듈 상태와 이벤트를 관찰합니다.
 
 ![Kernel Proc Lab architecture](docs/assets/architecture.svg)
 
-## Key Features
+## Key Features / 주요 기능
 
 - `kernel_proc_lab.ko` external kernel module
 - `/proc/kernel_proc_lab` status page
@@ -58,7 +58,7 @@ Release: <https://github.com/jiyoon99/kernel-proc-lab/releases/tag/v0.8.0>
 - boot-time `kernel-proc-lab.service` for module and device setup
 - DKMS and Debian packaging support
 
-## Verification
+## Verification / 검증
 
 기본 검증은 아래 명령으로 확인합니다.
 
@@ -79,7 +79,7 @@ make runtime-smoke
 
 릴리스용 전체 점검 절차는 [docs/release.md](docs/release.md)를 따릅니다.
 
-## 목표
+## Goal / 목표
 
 - 커널 모듈 빌드 흐름 익히기
 - `module_init`, `module_exit` 구조 이해
@@ -92,7 +92,7 @@ make runtime-smoke
 - `ioctl`로 드라이버 제어 명령 구현
 - `dmesg`, `lsmod`, `insmod`, `rmmod` 사용
 
-## 빠른 실행
+## Quick Start / 빠른 실행
 
 ```bash
 ./run
@@ -147,7 +147,7 @@ labtop
 make uninstall-command
 ```
 
-## 설치
+## Installation / 설치
 
 소스에서 설치하는 흐름을 권장합니다. 커널 모듈은 실행 중인 커널 버전에 맞춰 빌드되어야 하므로, 릴리스에 포함된 `.ko` 파일을 그대로 사용하는 방식은 권장하지 않습니다.
 
@@ -188,13 +188,13 @@ labtop
 
 보안/권한 모델은 [SECURITY.md](SECURITY.md), 테스트 전략은 [docs/testing.md](docs/testing.md)에 정리되어 있습니다.
 
-## 빌드
+## Build / 빌드
 
 ```bash
 make
 ```
 
-## 환경 진단
+## Environment Diagnostics / 환경 진단
 
 커널 헤더, 빌드 도구, 모듈 로드 상태, `/proc`, `/dev`, sysfs, debugfs, Secure Boot 상태를 한 번에 점검합니다.
 
@@ -208,7 +208,7 @@ make doctor
 make dev-check
 ```
 
-## 로드
+## Load / 로드
 
 ```bash
 make load
@@ -220,7 +220,7 @@ make load
 MODULE_ARGS="initial_heartbeat_interval_ms=1000 start_heartbeat_on_load=1" make load
 ```
 
-## 가장 간단한 실행
+## Minimal Run / 가장 간단한 실행
 
 빌드, 로드, 테스트, 언로드를 한 번에 실행합니다.
 
@@ -236,7 +236,7 @@ make demo
 
 처음에 `sudo` 비밀번호를 한 번 물어볼 수 있습니다. 커널 모듈 로드/언로드는 root 권한이 필요합니다.
 
-## Secure Boot 오류
+## Secure Boot Errors / Secure Boot 오류
 
 아래 오류가 나오면 코드 문제가 아니라 Secure Boot가 서명되지 않은 커널 모듈을 막은 것입니다.
 
@@ -266,7 +266,7 @@ make
 ./demo.sh
 ```
 
-## 상태 확인
+## Status Check / 상태 확인
 
 ```bash
 cat /proc/kernel_proc_lab
@@ -284,14 +284,14 @@ last_message: hello from kernel space
 usage: echo "message" | sudo tee /dev/kernel_proc_lab
 ```
 
-## 쓰기
+## Write / 쓰기
 
 ```bash
 echo "my first kernel message" | sudo tee /dev/kernel_proc_lab
 cat /proc/kernel_proc_lab
 ```
 
-## User Space CLI
+## User Space CLI / 사용자 공간 CLI
 
 ```bash
 ./usercli read
@@ -336,7 +336,7 @@ sudo ./usercli reset-all
 make install-udev-rule
 ```
 
-## btop 스타일 TUI 모니터
+## btop-style TUI Monitor / btop 스타일 TUI 모니터
 
 모듈을 로드한 뒤 실행합니다.
 
@@ -387,7 +387,7 @@ make install-udev-rule
 
 대시보드는 메시지를 `/proc` snapshot에서 읽어서 화면 갱신만으로 `/dev` read counter가 증가하지 않도록 구성되어 있습니다.
 
-## Ring buffer와 poll
+## Ring Buffer and poll / Ring buffer와 poll
 
 메시지를 쓸 때마다 커널 모듈은 최근 64개 이벤트를 ring buffer에 저장합니다.
 
@@ -411,7 +411,7 @@ sudo ./usercli write "wake poll"
 
 `/proc/kernel_proc_lab`에서도 `recent_log` 섹션으로 최근 이벤트를 볼 수 있습니다. character device는 `poll()`을 지원하므로 user space 프로그램이 새 메시지 이벤트를 기다리는 구조로 확장할 수 있습니다.
 
-## Stream Read
+## Stream Read / 스트림 읽기
 
 `stream` 명령은 character device를 stream 모드로 열고, 커널 로그를 한 줄씩 blocking read 합니다.
 
@@ -422,7 +422,7 @@ sudo ./usercli write "next event"
 
 `--nonblock`을 붙이면 읽을 이벤트가 없을 때 `EAGAIN`을 바로 확인할 수 있습니다.
 
-## Heartbeat delayed work
+## Heartbeat Delayed Work / 하트비트 지연 작업
 
 커널 내부 `delayed_work`로 5초마다 heartbeat 이벤트를 만들 수 있습니다.
 
@@ -436,7 +436,7 @@ sudo ./usercli heartbeat off
 
 heartbeat가 켜져 있으면 `labtop`의 `heart` 카운터와 `recent log` 패널이 주기적으로 갱신됩니다.
 
-## sysfs device attributes
+## sysfs Device Attributes / sysfs 장치 속성
 
 device model 학습용으로 `/sys/class/kernel_proc_lab/kernel_proc_lab/` 아래에 sysfs attributes를 제공합니다.
 
@@ -452,7 +452,7 @@ echo 0 | sudo tee /sys/class/kernel_proc_lab/kernel_proc_lab/heartbeat_enabled
 
 `heartbeat_interval_ms`는 250ms 이상 60000ms 이하 값만 허용합니다.
 
-## debugfs
+## debugfs / 디버그 파일 시스템
 
 디버깅용으로 `/sys/kernel/debug/kernel_proc_lab/` 아래에 덤프를 제공합니다.
 
@@ -464,7 +464,7 @@ cat /sys/kernel/debug/kernel_proc_lab/log
 
 `debugfs`는 디버깅 전용이므로, 비활성화되어 있거나 마운트되지 않았으면 생성되지 않을 수 있습니다. 그 경우 모듈 동작에는 영향이 없습니다.
 
-## tracepoints
+## Tracepoints / 트레이스포인트
 
 커널 tracepoint를 등록해서 `write`, `clear`, `heartbeat`, `stream` 동작을 tracefs에서 볼 수 있습니다.
 
@@ -475,7 +475,7 @@ sudo cat /sys/kernel/tracing/trace | grep kernel_proc_lab
 
 또는 `trace_pipe`를 열어두고 사용자 공간에서 메시지를 쓰면 실시간으로 확인할 수 있습니다.
 
-## 테스트
+## Tests / 테스트
 
 ```bash
 make test
@@ -505,7 +505,7 @@ make load
 make load-test
 ```
 
-## 개발자 노트
+## Developer Notes / 개발자 노트
 
 이 프로젝트는 단순한 `/proc` 예제가 아니라 커널 모듈에서 자주 만나는 인터페이스를 한 곳에 묶어 실험할 수 있게 구성했습니다.
 
@@ -552,19 +552,19 @@ make stress-test    # stream/filter/reset/heartbeat 반복 스트레스
 
 `/proc/kernel_proc_lab`는 사람이 읽기 쉬운 상태 출력입니다. 자동화나 안정적인 파싱에는 ioctl 또는 `usercli --json` 출력을 사용하세요.
 
-## 언로드
+## Unload / 언로드
 
 ```bash
 make unload
 ```
 
-## 로그 확인
+## Log Check / 로그 확인
 
 ```bash
 sudo dmesg | tail -30
 ```
 
-## 다음 개선 아이디어
+## Future Improvements / 다음 개선 아이디어
 
 - QEMU smoke test를 실제 kernel/rootfs 이미지에 연결
 - DKMS와 `.deb` 패키징을 배포 파이프라인에 연결
