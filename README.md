@@ -12,6 +12,8 @@
 Repository: <https://github.com/jiyoon99/kernel-proc-lab>  
 Release: <https://github.com/jiyoon99/kernel-proc-lab/releases/tag/v0.8.0>
 
+License: [GPL-2.0-only](LICENSE)
+
 ## What I Built / 구현 내용
 
 이 프로젝트는 단순한 "hello kernel module"이 아니라, 커널 모듈을 실제 도구처럼 다룰 수 있게 만든 end-to-end lab입니다.
