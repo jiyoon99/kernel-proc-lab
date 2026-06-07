@@ -81,7 +81,7 @@ make runtime-smoke
 
 릴리스용 전체 점검 절차는 [docs/release.md](docs/release.md)를 따릅니다.
 
-## Goal / 목표
+## Development Scope / 개발 범위
 
 - 커널 모듈 빌드 흐름 익히기
 - `module_init`, `module_exit` 구조 이해
@@ -565,10 +565,3 @@ make unload
 ```bash
 sudo dmesg | tail -30
 ```
-
-## Future Improvements / 다음 개선 아이디어
-
-- QEMU smoke test를 실제 kernel/rootfs 이미지에 연결
-- DKMS와 `.deb` 패키징을 배포 파이프라인에 연결
-- perf/ftrace 실험 문서 추가: wait queue, delayed work 동작을 관찰하는 절차 정리
-- 에러 주입 모드 추가: nonblock stream, poll timeout 같은 경계 상황 재현
